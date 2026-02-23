@@ -195,18 +195,19 @@ const displayWordPhonetic = (phonetics: Phonetic[] | undefined): void => {
   });
 };
 
-const displayError = (message) => {
-  const definitionsSection = clearDefinitionsSection();
-  const error = document.createElement("p");
+const displayError = (message: string): void => {
+  const definitionsSection: HTMLElement = clearDefinitionsSection();
+  const error: HTMLElement = document.createElement("p");
   error.classList.add("p-4", "text-red-600", "font-semibold");
   error.innerText = message;
   definitionsSection.appendChild(error);
 };
 
-const inputWord = document.getElementById("input");
-const submitBtn = document.getElementById("submit");
+const inputWord = document.getElementById("input") as HTMLInputElement;
+const submitBtn = document.getElementById("submit") as HTMLButtonElement;
+
 submitBtn.addEventListener("click", async () => {
-  const word = inputWord.value.trim();
+  const word: string = inputWord.value.trim();
   if (!word) return;
 
   try {

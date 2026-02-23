@@ -1,6 +1,24 @@
 import "./style.css";
 
-const dictionaryAPI = "https://api.dictionaryapi.dev/api/v2/entries/en_US/";
+type Definition = {
+  definition: string;
+  example?: string;
+  synonyms?: string[];
+  antonyms?: string[];
+};
+
+type Meaning = {
+  partOfSpeech: string;
+  definitions: Definition[];
+};
+
+type Phonetic = {
+  text?: string;
+  audio?: string;
+};
+
+const dictionaryAPI: string =
+  "https://api.dictionaryapi.dev/api/v2/entries/en_US/";
 
 const searchWord = async (word) => {
   const response = await fetch(`${dictionaryAPI}${word}`);
